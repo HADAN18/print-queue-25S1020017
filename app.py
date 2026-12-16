@@ -25,7 +25,17 @@ def gui_lenh_in(ma_sv, so_trang):
 
 
 def xem_hang_doi():
-    pass
+    tong_so_trang = 0
+
+    for i, lenh in enumerate(hang_doi, start=1):
+        print("So thu tu:", i)
+        print("Ma sinh vien:", lenh["ma_sv"])
+        print("So trang:", lenh["so_trang"])
+        print("--------------------")
+
+        tong_so_trang += lenh["so_trang"]
+
+    return tong_so_trang
 
 
 def in_tiep():
@@ -39,3 +49,7 @@ if __name__ == "__main__":
     print("SV002 gui 3 trang:", gui_lenh_in("SV002", 3))
     print("SV001 gui them 2 trang:", gui_lenh_in("SV001", 2))
     print("SV003 gui 25 trang:", gui_lenh_in("SV003", 25))
+
+    print("\nDanh sach hang doi:")
+    tong = xem_hang_doi()
+    print("Tong so trang dang cho:", tong)
