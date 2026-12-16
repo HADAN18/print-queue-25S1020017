@@ -37,9 +37,23 @@ def xem_hang_doi():
 
     return tong_so_trang
 
-
 def in_tiep():
-    pass
+    global giay_con
+
+    if len(hang_doi) == 0:
+        return -1
+
+    lenh = hang_doi[0]
+
+    if lenh["so_trang"] > giay_con:
+        return -1
+
+    hang_doi.pop(0)
+    giay_con -= lenh["so_trang"]
+
+    tien_in = lenh["so_trang"] * GIA_TRANG
+
+    return tien_in
 
 
 if __name__ == "__main__":
@@ -53,3 +67,11 @@ if __name__ == "__main__":
     print("\nDanh sach hang doi:")
     tong = xem_hang_doi()
     print("Tong so trang dang cho:", tong)
+
+    print("\nThuc hien in:")
+    tien = in_tiep()
+    print("Tien in:", tien)
+    print("Giay con lai:", giay_con)
+
+    print("\nHang doi sau khi in:")
+    xem_hang_doi()
